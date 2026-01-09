@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Video {
+  id            String   @id @default(uuid())
+  path          String   @unique
+  name          String
+  size          BigInt
+  duration      Float?
+  thumbnailPath String?
+  isNew         Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  tags          Tag[]
+  directory     Directory @relation(fields: [directoryId], references: [id])
+  directoryId   String
+}
+
+model Tag {
+  id     String  @id @default(uuid())
+  name   String  @unique
+  color  String?
+  videos Video[]
+}
+
+model Directory {
+  id     String  @id @default(uuid())
+  path   String  @unique
+  videos Video[]
+}
